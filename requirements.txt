@@ -1,0 +1,7 @@
+Flask
+APScheduler
+feedparser
+beautifulsoup4
+requests
+finnhub-python
+python-dotenv

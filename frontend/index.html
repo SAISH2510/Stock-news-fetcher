@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETF Market Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="ambient-gradient"></div>
+    
+    <div class="container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-chart-pie"></i>
+                <h1>ETF<span>Analyzer</span></h1>
+            </div>
+            <p>Real-time financial analysis & news impact on top ETFs</p>
+        </header>
+
+        <section class="search-section">
+            <div class="search-container glass-panel">
+                <div class="input-group">
+                    <i class="fa-solid fa-magnifying-glass input-icon"></i>
+                    <input type="text" id="query-input" placeholder='e.g., "Why is the Invesco QQQ ETF down today?"' autocomplete="off">
+                </div>
+                <button id="search-btn" class="primary-btn">
+                    <span>Analyze</span>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+            </div>
+            <div class="suggested-queries">
+                <span>Try asking:</span>
+                <button class="suggestion-btn" onclick="document.getElementById('query-input').value=this.innerText; document.getElementById('search-btn').click();">Why is the Invesco QQQ ETF down today?</button>
+                <button class="suggestion-btn" onclick="document.getElementById('query-input').value=this.innerText; document.getElementById('search-btn').click();">Which tech ETFs are reacting to regulatory news this week?</button>
+                <button class="suggestion-btn" onclick="document.getElementById('query-input').value=this.innerText; document.getElementById('search-btn').click();">Any global news affecting Vanguard recently?</button>
+            </div>
+        </section>
+
+        <div id="loader" class="loader-container hidden">
+            <div class="loader-spinner"></div>
+            <p>Aggregating market data & recent news feeds...</p>
+        </div>
+
+        <div id="error-container" class="error-container hidden"></div>
+
+        <div id="results-layout" class="layout-grid hidden">
+            <!-- Main Analysis Column -->
+            <div class="main-column">
+                <div class="glass-panel feature-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-robot"></i> Explanation</h2>
+                        <span id="confidence-badge" class="badge">Confidence: 0%</span>
+                    </div>
+                    <div class="ai-response">
+                        <p id="ai-explanation" class="lead-text"></p>
+                    </div>
+                </div>
+                
+                <div class="glass-panel feature-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-chart-line"></i> ETF Overview</h2>
+                    </div>
+                    <div id="fund-context-container" class="fund-cards">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- News & Signals Column -->
+            <div class="sidebar-column">
+                <div class="glass-panel feature-panel corpus-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-regular fa-newspaper"></i> Top Market Drivers</h2>
+                        <span id="news-count" class="badge">0 items</span>
+                    </div>
+                    <div id="drivers-feed" class="news-feed">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                
+                <div class="glass-panel feature-panel">
+                     <div class="panel-header">
+                        <h2><i class="fa-solid fa-tags"></i> News Signal Categories</h2>
+                    </div>
+                    <div id="categories-container" class="categories-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
